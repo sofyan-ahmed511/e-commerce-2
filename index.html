@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apple Premium | AirPods & Watch</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #0A0A0A;
+            --secondary-dark: #1D1D1F;
+            --accent-blue: #0071E3;
+            --accent-neon: #00F2FE;
+            --text-light: #F5F5F7;
+            --text-gray: #86868B;
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --nav-height: 80px;
+            --glow-shadow: 0 0 20px rgba(0, 242, 254, 0.5);
+            --curve-radius: 30px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        /* ========== Navbar ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 5%;
+            right: 5%;
+            width: 90%;
+            height: var(--nav-height);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            padding: 0 40px;
+            border-radius: 0 0 var(--curve-radius) var(--curve-radius);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.144);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            height: 65px;
+            background: rgba(10, 10, 10, 0.486);
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--text-light);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .logo i {
+            margin-left: 12px;
+            color: var(--accent-neon);
+            font-size: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin: 0 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 400;
+            font-size: 1.1rem;
+            position: relative;
+            padding: 5px 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-neon);
+            text-shadow: var(--glow-shadow);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-neon);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-icon {
+            font-size: 22px;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .nav-icon:hover {
+            color: var(--accent-neon);
+            transform: scale(1.15);
+        }
+
+        /* ========== Sidebar ========== */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: -350px;
+            width: 350px;
+            height: 100vh;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            z-index: 2000;
+            padding: 120px 30px 30px;
+            transition: right 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .sidebar.open {
+            right: 0;
+        }
+
+        .sidebar-close {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            font-size: 26px;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .sidebar-close:hover {
+            color: var(--accent-neon);
+            transform: rotate(180deg);
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            color: var(--text-light);
+            text-decoration: none;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateX(50px);
+        }
+
+        .sidebar.open .sidebar-link {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .sidebar-link:nth-child(1) { transition-delay: 0.1s; }
+        .sidebar-link:nth-child(2) { transition-delay: 0.2s; }
+        .sidebar-link:nth-child(3) { transition-delay: 0.3s; }
+        .sidebar-link:nth-child(4) { transition-delay: 0.4s; }
+        .sidebar-link:nth-child(5) { transition-delay: 0.5s; }
+        .sidebar-link:nth-child(6) { transition-delay: 0.6s; }
+
+        .sidebar-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(-15px);
+            box-shadow: var(--glow-shadow);
+        }
+
+        .sidebar-link i {
+            margin-left: 20px;
+            font-size: 22px;
+            width: 30px;
+            text-align: center;
+        }
+
+        /* ========== Hero Section ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: var(--nav-height);
+            border-bottom-left-radius: var(--curve-radius);
+            border-bottom-right-radius: var(--curve-radius);
+        }
+
+        .hero-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 50px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 5rem;
+            font-weight: 800;
+            margin-bottom: 35px;
+            background: linear-gradient(to right, #fff, var(--accent-blue), var(--accent-neon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 1.5s ease-out;
+            text-shadow: var(--glow-shadow);
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: var(--text-gray);
+            margin-bottom: 60px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1.5s ease-out 0.3s forwards;
+            opacity: 0;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            animation: fadeInUp 1.5s ease-out 0.6s forwards;
+            opacity: 0;
+        }
+
+        .btn {
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-neon));
+            color: white;
+            box-shadow: var(--glow-shadow);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-neon);
+            box-shadow: 0 0 30px rgba(6, 196, 206, 0.7);
+            transform: translateY(-5px);
+            color: #000;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-light);
+            border: 2px solid var(--accent-neon);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: var(--glow-shadow);
+            transform: translateY(-5px);
+        }
+
+        .hero-products {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .product-img {
+            position: absolute;
+            transition: var(--transition);
+            filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.6));
+        }
+
+        .airpods-img {
+            top: 15%;
+            right: 10%;
+            width: 550px;
+            animation: float 7s ease-in-out infinite;
+        }
+
+        .watch-img {
+            bottom: 15%;
+            left: 10%;
+            width: 450px;
+            animation: float 7s ease-in-out infinite 1.5s;
+        }
+
+        /* ========== Wave Divider ========== */
+        .wave-divider {
+            position: relative;
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .wave-divider svg {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .wave-divider .wave-1 {
+            opacity: 0.9;
+            fill: url(#waveGradient);
+        }
+
+        .wave-divider .wave-2 {
+            opacity: 0.6;
+            fill: url(#waveGradient);
+            transform: translateY(15px);
+        }
+
+        .wave-divider .wave-3 {
+            opacity: 0.3;
+            fill: url(#waveGradient);
+            transform: translateY(30px);
+        }
+
+        /* Wave Gradient */
+        .wave-divider defs {
+            position: absolute;
+        }
+
+        /* ========== Products Section ========== */
+        .products {
+            padding: 150px 0;
+            background: var(--secondary-dark);
+            position: relative;
+            border-bottom-left-radius: var(--curve-radius);
+            border-bottom-right-radius: var(--curve-radius);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin-bottom: 80px;
+            position: relative;
+            padding-bottom: 25px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 5px;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-neon));
+            border-radius: 3px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 60px;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 50px;
+        }
+
+        .product-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 40px;
+            text-align: center;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(60px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            perspective: 1000px;
+        }
+
+        .product-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .product-card:hover {
+            transform: translateY(-20px) rotateX(5deg) rotateY(5deg);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), var(--glow-shadow);
+        }
+
+        .product-image {
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .product-image img {
+            max-width: 100%;
+            max-height: 100%;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .product-title {
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .product-desc {
+            color: var(--text-gray);
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        .product-price {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--accent-neon);
+        }
+
+        .product-btn {
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-neon));
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--glow-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.15);
+            transform: rotate(45deg);
+            transition: var(--transition);
+            opacity: 0;
+        }
+
+        .product-btn:hover::before {
+            opacity: 1;
+        }
+
+        .product-btn:hover {
+            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.7);
+            transform: translateY(-5px);
+        }
+
+        /* ========== Features Section ========== */
+        .features {
+            padding: 150px 0;
+            position: relative;
+            border-bottom-left-radius: var(--curve-radius);
+            border-bottom-right-radius: var(--curve-radius);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 50px;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 50px;
+        }
+
+        .feature-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 50px;
+            text-align: center;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(60px);
+        }
+
+        .feature-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--glow-shadow);
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            color: var(--accent-neon);
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        .feature-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: var(--text-light);
+        }
+
+        .feature-desc {
+            color: var(--text-gray);
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        /* ========== About Section ========== */
+        .about {
+            padding: 150px 0;
+            background: var(--secondary-dark);
+            position: relative;
+            border-bottom-left-radius: var(--curve-radius);
+            border-bottom-right-radius: var(--curve-radius);
+        }
+
+        .about-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 50px;
+            text-align: center;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 50px;
+            margin-top: 60px;
+        }
+
+        .about-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 50px;
+            text-align: center;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(60px);
+        }
+
+        .about-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .about-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--glow-shadow);
+        }
+
+        .about-icon {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            color: var(--accent-neon);
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        .about-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: var(--text-light);
+        }
+
+        .about-desc {
+            color: var(--text-gray);
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        /* ========== Testimonials Section ========== */
+        .testimonials {
+            padding: 150px 0;
+            position: relative;
+            border-bottom-left-radius: var(--curve-radius);
+            border-bottom-right-radius: var(--curve-radius);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 50px;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 50px;
+        }
+
+        .testimonial-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(60px);
+        }
+
+        .testimonial-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--glow-shadow);
+        }
+
+        .testimonial-text {
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--text-gray);
+            margin-bottom: 25px;
+        }
+
+        .testimonial-author {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--accent-neon);
+        }
+
+        /* ========== FAQ Section ========== */
+        .faq {
+            padding: 150px 0;
+            background: var(--secondary-dark);
+            position: relative;
+            border-bottom-left-radius: var(--curve-radius);
+            border-bottom-right-radius: var(--curve-radius);
+        }
+
+        .faq-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 50px;
+        }
+
+        .faq-item {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            margin-bottom: 25px;
+            padding: 25px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .faq-item:hover {
+            box-shadow: var(--glow-shadow);
+        }
+
+        .faq-question {
+            font-size: 1.6rem;
+            font-weight: 500;
+            color: var(--text-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-answer {
+            display: none;
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            margin-top: 20px;
+            line-height: 1.8;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .faq-toggle {
+            font-size: 1.3rem;
+            color: var(--accent-neon);
+            transition: var(--transition);
+        }
+
+        .faq-item.active .faq-toggle i {
+            transform: rotate(180deg);
+        }
+
+        /* ========== Contact Section ========== */
+        .contact {
+            padding: 150px 0;
+            position: relative;
+            border-bottom-left-radius: var(--curve-radius);
+            border-bottom-right-radius: var(--curve-radius);
+        }
+
+        .contact-form {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 50px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 60px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .contact-form .form-group {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 20px 25px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border-radius: 15px;
+            color: var(--text-light);
+            font-size: 1.2rem;
+            font-weight: 300;
+            transition: var(--transition);
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--accent-neon);
+            box-shadow: var(--glow-shadow);
+            outline: none;
+        }
+
+        .contact-form textarea {
+            min-height: 200px;
+            resize: vertical;
+        }
+
+        .contact-form label {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            color: var(--text-gray);
+            font-size: 1.2rem;
+            font-weight: 300;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .contact-form input:focus + label,
+        .contact-form input:not(:placeholder-shown) + label,
+        .contact-form textarea:focus + label,
+        .contact-form textarea:not(:placeholder-shown) + label {
+            top: -10px;
+            right: 20px;
+            font-size: 0.9rem;
+            color: var(--accent-neon);
+            background: var(--glass-bg);
+            padding: 0 10px;
+        }
+
+        .contact-form .btn {
+            width: 100%;
+            text-align: center;
+            font-size: 1.2rem;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-form .btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .contact-form .btn:hover::after {
+            width: 400px;
+            height: 400px;
+        }
+
+        /* ========== Newsletter Section ========== */
+        .newsletter {
+            padding: 150px 0;
+            background: linear-gradient(135deg, var(--secondary-dark), var(--primary-dark));
+            position: relative;
+            border-bottom-left-radius: var(--curve-radius);
+            border-bottom-right-radius: var(--curve-radius);
+        }
+
+        .newsletter-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 50px;
+            text-align: center;
+        }
+
+        .newsletter-form {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .newsletter-form input {
+            width: 100%;
+            max-width: 400px;
+            padding: 18px 25px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border-radius: 15px;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            font-weight: 300;
+            transition: var(--transition);
+        }
+
+        .newsletter-form input:focus {
+            border-color: var(--accent-neon);
+            box-shadow: var(--glow-shadow);
+        }
+
+        /* ========== Particle Background ========== */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(0, 242, 254, 0.3);
+            animation: float-particle 15s infinite linear;
+        }
+
+        /* ========== Footer ========== */
+        .footer {
+            background: var(--secondary-dark);
+            padding: 100px 0 50px;
+            position: relative;
+            border-top-left-radius: var(--curve-radius);
+            border-top-right-radius: var(--curve-radius);
+        }
+
+        .footer-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 50px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 60px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 4px;
+            background: var(--accent-neon);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 300;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-neon);
+            padding-right: 8px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-light);
+            font-size: 1.3rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--accent-neon);
+            transform: translateY(-5px);
+            box-shadow: var(--glow-shadow);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 80px;
+            padding-top: 40px;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-gray);
+            font-size: 1rem;
+        }
+
+        /* ========== Animations ========== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-25px) rotate(5deg);
+            }
+        }
+
+        @keyframes float-particle {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-120vh) translateX(150px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* ========== Responsive Design ========== */
+        @media (max-width: 1200px) {
+            .hero-title {
+                font-size: 4rem;
+            }
+
+            .airpods-img {
+                width: 450px;
+                right: 5%;
+            }
+
+            .watch-img {
+                width: 350px;
+                left: 5%;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .navbar {
+                left: 0;
+                right: 0;
+                width: 100%;
+                border-radius: 0;
+            }
+
+            .hero-title {
+                font-size: 3.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.4rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-title {
+                font-size: 2.8rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .airpods-img, .watch-img {
+                position: relative;
+                margin: 50px auto;
+                left: 0;
+                right: 0;
+                width: 320px;
+            }
+
+            .hero-products {
+                position: relative;
+                height: auto;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .products-grid, .features-grid, .about-grid, .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-card, .feature-card, .about-card, .testimonial-card {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                width: 100%;
+                right: -100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- جسيمات الخلفية -->
+    <div class="particles" id="particles"></div>
+
+    <!-- الشريط العلوي -->
+    <nav class="navbar" id="navbar">
+        <a href="#home" class="logo">
+            <i class="fab fa-apple"></i>
+            Apple Premium
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#products">المنتجات</a></li>
+            <li><a href="#features">المميزات</a></li>
+            <li><a href="#about">عنا</a></li>
+            <li><a href="#testimonials">الآراء</a></li>
+            <li><a href="#faq">الأسئلة الشائعة</a></li>
+            <li><a href="#contact">اتصل بنا</a></li>
+        </ul>
+
+        <div class="nav-icons">
+            <a href="#" class="nav-icon">
+                <i class="fas fa-shopping-bag"></i>
+            </a>
+            <a href="#" class="nav-icon" id="sidebar-toggle">
+                <i class="fas fa-bars"></i>
+            </a>
+        </div>
+    </nav>
+
+    <!-- الشريط الجانبي -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-close" id="sidebar-close">
+            <i class="fas fa-times"></i>
+        </div>
+        <a href="#home" class="sidebar-link">
+            <i class="fas fa-home"></i>
+            <span>الرئيسية</span>
+        </a>
+        <a href="#products" class="sidebar-link">
+            <i class="fas fa-box"></i>
+            <span>المنتجات</span>
+        </a>
+        <a href="#features" class="sidebar-link">
+            <i class="fas fa-star"></i>
+            <span>المميزات</span>
+        </a>
+        <a href="#about" class="sidebar-link">
+            <i class="fas fa-info-circle"></i>
+            <span>عنا</span>
+        </a>
+        <a href="#testimonials" class="sidebar-link">
+            <i class="fas fa-comment"></i>
+            <span>الآراء</span>
+        </a>
+        <a href="#faq" class="sidebar-link">
+            <i class="fas fa-question-circle"></i>
+            <span>الأسئلة الشائعة</span>
+        </a>
+        <a href="#contact" class="sidebar-link">
+            <i class="fas fa-phone"></i>
+            <span>اتصل بنا</span>
+        </a>
+    </div>
+
+    <!-- قسم البطل -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">جرب المستقبل مع AirPods و Apple Watch</h1>
+            <p class="hero-subtitle">اكتشف ابتكارات Apple الرائدة التي تجمع بين التصميم الفاخر والتكنولوجيا المتطورة لتحسين حياتك اليومية.</p>
+            <div class="hero-btns">
+                <a href="#products" class="btn btn-primary">تسوق الآن</a>
+                <a href="#features" class="btn btn-secondary">استكشف المزيد</a>
+            </div>
+        </div>
+
+        <div class="hero-products">
+            <img src="https://www.yudiz.com/codepen/headphone-slider/black.png" alt="AirPods Max" class="product-img airpods-img">
+            <img src="https://i.postimg.cc/tCt0D8wm/purple.png" alt="Apple Watch" class="product-img watch-img">
+        </div>
+    </section>
+
+    <!-- فاصل منحني -->
+    <div class="wave-divider">
+        <svg class="wave-1" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="waveGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:var(--secondary-dark);stop-opacity:0.9" />
+                    <stop offset="100%" style="stop-color:var(--primary-dark);stop-opacity:0.7" />
+                </linearGradient>
+            </defs>
+            <path d="M0,120C200,80,400,100,600,60C800,20,1000,80,1200,100V120H0Z" fill="url(#waveGradient)"></path>
+        </svg>
+        <svg class="wave-2" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M0,120C200,90,400,110,600,70C800,30,1000,90,1200,110V120H0Z" fill="url(#waveGradient)"></path>
+        </svg>
+        <svg class="wave-3" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M0,120C200,100,400,120,600,80C800,40,1000,100,1200,120V120H0Z" fill="url(#waveGradient)"></path>
+        </svg>
+    </div>
+
+    <!-- قسم المنتجات -->
+    <section class="products" id="products">
+        <h2 class="section-title">منتجاتنا المميزة</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://www.yudiz.com/codepen/headphone-slider/black.png" alt="AirPods Max">
+                </div>
+                <h3 class="product-title">Apple AirPods Max</h3>
+                <p class="product-desc">سماعات رأس لاسلكية فاخرة مع إلغاء الضوضاء النشط، تقنية Spatial Audio، وسائد أذن من الإسفنج الذاكرة للراحة القصوى وبطارية تدوم حتى 20 ساعة.</p>
+                <p class="product-price">$779.99</p>
+                <a href="./AirPods Max/index.html">
+                    <button class="product-btn"> تفاصيل المنتج </button>
+                </a>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://i.postimg.cc/pdrzbz2j/cyan.png" alt="Apple Watch">
+                </div>
+                <h3 class="product-title">Apple Watch Series 10</h3>
+                <p class="product-desc">ساعة ذكية متطورة مع شاشة Retina دائمة التشغيل، ميزات صحية متقدمة مثل اكتشاف توقف التنفس أثناء النوم، مقاومة للماء حتى 50 مترًا، وتصميم أنيق.</p>
+                <p class="product-price">$399</p>
+                <a href="./Digital Watch Landing Page/index.html">
+                    <button class="product-btn"> تفاصيل المنتج </button>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    
+    <!-- قسم المميزات -->
+    <section class="features" id="features">
+        <h2 class="section-title">لماذا تختار Apple Premium</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-gem"></i>
+                </div>
+                <h3 class="feature-title">جودة استثنائية</h3>
+                <p class="feature-desc">منتجات مصممة بدقة لتوفير أداء متميز ومتانة لا تضاهى.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <h3 class="feature-title">توصيل عالمي سريع</h3>
+                <p class="feature-desc">شحن مجاني وسريع إلى جميع أنحاء العالم خلال أيام.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 class="feature-title">دعم على مدار الساعة</h3>
+                <p class="feature-desc">فريق دعم متاح 24/7 للإجابة على استفساراتك بسرعة.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <h3 class="feature-title">دفع آمن</h3>
+                <p class="feature-desc">مدفوعات مشفرة لضمان أمان معاملاتك بكل ثقة.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- فاصل منحني -->
+    <div class="wave-divider">
+        <svg class="wave-1" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="waveGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:var(--secondary-dark);stop-opacity:0.9" />
+                    <stop offset="100%" style="stop-color:var(--primary-dark);stop-opacity:0.7" />
+                </linearGradient>
+            </defs>
+            <path d="M0,120C200,80,400,100,600,60C800,20,1000,80,1200,100V120H0Z" fill="url(#waveGradient)"></path>
+        </svg>
+        <svg class="wave-2" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M0,120C200,90,400,110,600,70C800,30,1000,90,1200,110V120H0Z" fill="url(#waveGradient)"></path>
+        </svg>
+        <svg class="wave-3" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M0,120C200,100,400,120,600,80C800,40,1000,100,1200,120V120H0Z" fill="url(#waveGradient)"></path>
+        </svg>
+    </div>
+
+    <!-- قسم عنا -->
+    <section class="about" id="about">
+        <div class="about-content">
+            <h2 class="section-title">فلسفة التصميم لدى Apple</h2>
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3 class="about-title">ابتكار مستمر</h3>
+                    <p class="about-desc">نصنع التوجهات بدلاً من اتباعها، مع التركيز على الابتكار في كل منتج.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 class="about-title">استدامة بيئية</h3>
+                    <p class="about-desc">التزامنا بحماية البيئة يظهر في استخدام مواد معاد تدويرها.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3 class="about-title">تصميم فاخر</h3>
+                    <p class="about-desc">كل منتج مصمم بعناية ليجمع بين الأناقة والأداء العالي.</p>
+                </div>
+            </div>
+        </div>
+    </section>    
+
+    <!-- قسم الآراء -->
+    <section class="testimonials" id="testimonials">
+        <h2 class="section-title">ماذا يقول عملاؤنا</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-text">"AirPods Max تقدم تجربة صوتية غامرة لا مثيل لها، جودة استثنائية!"</p>
+                <p class="testimonial-author">- ليلى أحمد</p>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Apple Watch Series 10 غيرت طريقة تتبعي لصحتي، تصميم أنيق وقوي."</p>
+                <p class="testimonial-author">- عمر صالح</p>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"خدمة Apple Premium لا تضاهى، توصيل سريع ودعم متميز."</p>
+                <p class="testimonial-author">- فاطمة نور</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- فاصل منحني -->
+    <div class="wave-divider">
+        <svg class="wave-1" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="waveGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:var(--secondary-dark);stop-opacity:0.9" />
+                    <stop offset="100%" style="stop-color:var(--primary-dark);stop-opacity:0.7" />
+                </linearGradient>
+            </defs>
+            <path d="M0,120C200,80,400,100,600,60C800,20,1000,80,1200,100V120H0Z" fill="url(#waveGradient)"></path>
+        </svg>
+        <svg class="wave-2" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M0,120C200,90,400,110,600,70C800,30,1000,90,1200,110V120H0Z" fill="url(#waveGradient)"></path>
+        </svg>
+        <svg class="wave-3" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M0,120C200,100,400,120,600,80C800,40,1000,100,1200,120V120H0Z" fill="url(#waveGradient)"></path>
+        </svg>
+    </div>
+
+    <!-- قسم الأسئلة الشائعة -->
+    <section class="faq" id="faq">
+        <h2 class="section-title">الأسئلة الشائعة</h2>
+        <div class="faq-grid">
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>ما هي مدة الضمان على المنتجات؟</span>
+                    <span class="faq-toggle"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">جميع المنتجات تأتي مع ضمان Apple لمدة عام واحد، قابل للتمديد حتى 3 سنوات مع AppleCare+.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>هل تشحنون دوليًا؟</span>
+                    <span class="faq-toggle"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">نعم، نشحن عالميًا مع تتبع الشحنة وتوصيل خلال 3-7 أيام عمل.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>هل يمكنني إرجاع المنتج؟</span>
+                    <span class="faq-toggle"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">نعم، يمكن إرجاع المنتجات خلال 30 يومًا بحالتها الأصلية مع استرداد كامل المبلغ.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>ما هي وسائل الدفع المتاحة؟</span>
+                    <span class="faq-toggle"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">ندعم بطاقات الائتمان، PayPal، Apple Pay، والعملات المشفرة مثل Bitcoin.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الاتصال -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">تواصل معنا</h2>
+        <form class="contact-form" id="contact-form">
+            <div class="form-group">
+                <input type="text" id="name" required aria-label="اسمك">
+                <label for="name">اسمك</label>
+            </div>
+            <div class="form-group">
+                <input type="email" id="email" required aria-label="بريدك الإلكتروني">
+                <label for="email">بريدك الإلكتروني</label>
+            </div>
+            <div class="form-group">
+                <textarea id="message" required aria-label="رسالتك"></textarea>
+                <label for="message">رسالتك</label>
+            </div>
+            <button type="submit" class="btn btn-primary">إرسال الرسالة</button>
+        </form>
+    </section>
+
+    <!-- فاصل منحني -->
+    <div class="wave-divider">
+        <svg class="wave-1" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="waveGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:var(--secondary-dark);stop-opacity:0.9" />
+                    <stop offset="100%" style="stop-color:var(--primary-dark);stop-opacity:0.7" />
+                </linearGradient>
+            </defs>
+            <path d="M0,120C200,80,400,100,600,60C800,20,1000,80,1200,100V120H0Z" fill="url(#waveGradient)"></path>
+        </svg>
+        <svg class="wave-2" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M0,120C200,90,400,110,600,70C800,30,1000,90,1200,110V120H0Z" fill="url(#waveGradient)"></path>
+        </svg>
+        <svg class="wave-3" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M0,120C200,100,400,120,600,80C800,40,1000,100,1200,120V120H0Z" fill="url(#waveGradient)"></path>
+        </svg>
+    </div>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Apple Premium</h3>
+                <p>متجرك المفضل للحصول على أحدث منتجات Apple بأسعار تنافسية وخدمة توصيل عالمية سريعة.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>روابط سريعة</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#products">المنتجات</a></li>
+                    <li><a href="#features">المميزات</a></li>
+                    <li><a href="#about">عنا</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>الدعم</h3>
+                <ul class="footer-links">
+                    <li><a href="#faq">الأسئلة الشائعة</a></li>
+                    <li><a href="#">سياسة الإرجاع</a></li>
+                    <li><a href="#">وسائل الدفع</a></li>
+                    <li><a href="#">تتبع الطلب</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>اتصل بنا</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-map-marker-alt"></i> كوبرتينو، كاليفورنيا</li>
+                    <li><i class="fas fa-phone"></i> +1 (800) 275-2273</li>
+                    <li><i class="fas fa-envelope"></i> support@apple.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Apple Premium. جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <script>
+        // إنشاء جسيمات الخلفية
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 40;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+
+                const size = Math.random() * 12 + 4;
+                const opacity = Math.random() * 0.4 + 0.2;
+
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.background = `rgba(0, 242, 254, ${opacity})`;
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+
+                const duration = Math.random() * 25 + 15;
+                const delay = Math.random() * 8;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.animationDelay = `${delay}s`;
+
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // تأثير التمرير للشريط العلوي
+        function handleNavbarScroll() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        }
+
+        // فتح وإغلاق الشريط الجانبي
+        function setupSidebar() {
+            const sidebarToggle = document.getElementById('sidebar-toggle');
+            const sidebarClose = document.getElementById('sidebar-close');
+            const sidebar = document.getElementById('sidebar');
+
+            sidebarToggle.addEventListener('click', (e) => {
+                e.preventDefault();
+                sidebar.classList.add('open');
+            });
+
+            sidebarClose.addEventListener('click', (e) => {
+                e.preventDefault();
+                sidebar.classList.remove('open');
+            });
+        }
+
+        // تأثير الظهور عند التمرير
+        function setupScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.2,
+                rootMargin: '0px 0px -80px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.product-card, .feature-card, .about-card, .testimonial-card').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // إعداد الأسئلة الشائعة (FAQ) الأكورديون
+        function setupFAQ() {
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    item.classList.toggle('active');
+                    const toggleIcon = item.querySelector('.faq-toggle i');
+                    toggleIcon.classList.toggle('fa-chevron-down');
+                    toggleIcon.classList.toggle('fa-chevron-up');
+                });
+            });
+        }
+
+        // تأثير البارالاكس للمنتجات في قسم البطل
+        function setupParallax() {
+            const hero = document.querySelector('.hero');
+            hero.addEventListener('mousemove', (e) => {
+                const airpods = document.querySelector('.airpods-img');
+                const watch = document.querySelector('.watch-img');
+                const x = (window.innerWidth / 2 - e.pageX) / 50;
+                const y = (window.innerHeight / 2 - e.pageY) / 50;
+                airpods.style.transform = `translate(${x}px, ${y}px)`;
+                watch.style.transform = `translate(${-x}px, ${-y}px)`;
+            });
+        }
+
+        // إعداد نموذج الاتصال
+        function setupContactForm() {
+            const form = document.getElementById('contact-form');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const button = form.querySelector('.btn');
+                button.textContent = 'جارٍ الإرسال...';
+                button.disabled = true;
+
+                setTimeout(() => {
+                    button.textContent = 'تم الإرسال!';
+                    button.style.background = 'linear-gradient(45deg, #00cc00, #00ff00)';
+                    setTimeout(() => {
+                        form.reset();
+                        button.textContent = 'إرسال الرسالة';
+                        button.style.background = 'linear-gradient(45deg, var(--accent-blue), var(--accent-neon))';
+                        button.disabled = false;
+                    }, 2000);
+                }, 1000);
+            });
+        }
+
+        // تهيئة كل شيء عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            setupSidebar();
+            setupScrollAnimations();
+            setupFAQ();
+            setupParallax();
+            setupContactForm();
+            window.addEventListener('scroll', handleNavbarScroll);
+        });
+    </script>
+</body>
+</html>
